@@ -1,0 +1,63 @@
+# ── Secrets & credentials ─────────────────────────────────────────────────────
+**/serviceAccountKey.json
+**/.env
+**/.env.local
+**/.env.*.local
+*.env
+
+# ── Python ────────────────────────────────────────────────────────────────────
+venv/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache/
+**/.pytest_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.mypy_cache/
+.ruff_cache/
+
+# ── Model files ───────────────────────────────────────────────────────────────
+*.pkl
+*.h5
+*.pt
+*.pth
+*.onnx
+*.ubj
+*.json.xgb
+
+# ── Dataset / CSV files ───────────────────────────────────────────────────────
+*.csv
+
+# ── Frontend ──────────────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── Firebase & GCP ───────────────────────────────────────────────────────────
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*.firebaserc.local
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.suo
+*.user
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+*.env

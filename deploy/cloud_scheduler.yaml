@@ -1,0 +1,29 @@
+# Cloud Scheduler job — calls POST /api/v1/cleanup every 30 minutes.
+# Deploys alongside Cloud Run (Task 19).
+#
+# One-time setup (run after `gcloud auth login`):
+#
+#   SERVICE_URL=$(gcloud run services describe fairlens \
+#     --region us-central1 --format 'value(status.url)')
+#
+#   gcloud scheduler jobs create http fairlens-cleanup \
+#     --schedule "*/30 * * * *" \
+#     --uri "${SERVICE_URL}/api/v1/cleanup" \
+#     --http-method POST \
+#     --headers "X-Cleanup-Secret=${CLEANUP_SECRET}" \
+#     --time-zone "UTC" \
+#     --location us-central1 \
+#     --description "Delete Storage files and Firestore records older than 1 hour"
+#
+# Update an existing job:
+#   gcloud scheduler jobs update http fairlens-cleanup \
+#     --schedule "*/30 * * * *" \
+#     --uri "${SERVICE_URL}/api/v1/cleanup" \
+#     --headers "X-Cleanup-Secret=${CLEANUP_SECRET}"
+#
+# Trigger manually (useful for testing):
+#   gcloud scheduler jobs run fairlens-cleanup --location us-central1
+#
+# Environment variables required in Cloud Run:
+#   FILE_AUTO_DELETE_HOURS=1        # delete audits older than this
+#   CLEANUP_SECRET=<random-secret>  # must match X-Cleanup-Secret header

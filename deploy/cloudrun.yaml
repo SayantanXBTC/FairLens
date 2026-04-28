@@ -1,0 +1,43 @@
+# Cloud Run deployment
+# Run from the repo root (the directory that contains Dockerfile):
+#
+#   cd FairLens   # the dir with Dockerfile
+#
+# ── One-shot deploy (builds + pushes + deploys) ──────────────────────────────
+#
+#   gcloud run deploy fairlens \
+#     --source . \
+#     --region us-central1 \
+#     --allow-unauthenticated \
+#     --memory 2Gi \
+#     --cpu 2 \
+#     --concurrency 10 \
+#     --timeout 300 \
+#     --service-account fairlens-sa@PROJECT_ID.iam.gserviceaccount.com \
+#     --set-env-vars "\
+#   FIREBASE_STORAGE_BUCKET=PROJECT_ID.appspot.com,\
+#   FIRESTORE_COLLECTION=audits,\
+#   GEMINI_API_KEY=YOUR_KEY,\
+#   FILE_AUTO_DELETE_HOURS=1,\
+#   CLEANUP_SECRET=YOUR_RANDOM_SECRET,\
+#   ENVIRONMENT=production"
+#
+# ── Service account permissions needed ───────────────────────────────────────
+#
+#   gcloud projects add-iam-policy-binding PROJECT_ID \
+#     --member "serviceAccount:fairlens-sa@PROJECT_ID.iam.gserviceaccount.com" \
+#     --role "roles/datastore.user"
+#
+#   gcloud projects add-iam-policy-binding PROJECT_ID \
+#     --member "serviceAccount:fairlens-sa@PROJECT_ID.iam.gserviceaccount.com" \
+#     --role "roles/storage.objectAdmin"
+#
+# ── After deploy: wire up Cloud Scheduler ────────────────────────────────────
+#   See cloud_scheduler.yaml
+#
+# ── Notes ─────────────────────────────────────────────────────────────────────
+# • No serviceAccountKey.json is needed — Cloud Run uses ADC automatically
+#   when the service account above has Firestore + Storage roles.
+# • Memory 2Gi is the minimum for torch + shap + scipy in a single request.
+# • --source . triggers Cloud Build; the Dockerfile in the current dir is used.
+# • First cold start takes ~60-90s (large image). Subsequent requests are fast.
